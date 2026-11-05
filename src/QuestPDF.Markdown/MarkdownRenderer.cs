@@ -421,7 +421,7 @@ internal sealed class MarkdownRenderer : IComponent
         _textProperties.TextStyles.Push(t => t
             .FontColor(_options.HeadingTextColor)
             .FontSize(fontSize)
-            .Bold());
+            .NormalWeight());
 
         Render(block as LeafBlock, pdf);
 
@@ -529,7 +529,7 @@ internal sealed class MarkdownRenderer : IComponent
                     return t.BackgroundColor(_options.MarkedTextBackgroundColor);
             }
 
-            return inline.DelimiterCount == 2 ? t.Bold() : t.Italic();
+            return inline.DelimiterCount == 2 ? t.SemiBold() : t.Italic();
         });
 
         Render(inline as ContainerInline, text);
